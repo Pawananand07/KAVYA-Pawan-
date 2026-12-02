@@ -1,0 +1,87 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidCategory(category) {
+      return category in ['prem', 'prakriti', 'jeevan', 'prerna', 'deshbhakti', 'bhakti', 'virah', 'anya'];
+    }
+
+    function isValidBackground(backgroundTheme) {
+      return backgroundTheme in ['parchment', 'lotus_dawn', 'moonlit_night', 'monsoon_mist', 'sunset_raag', 'sandalwood_gold'];
+    }
+
+    function isValidPoem(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.userId == request.auth.uid &&
+             data.title is string && data.title.size() >= 1 && data.title.size() <= 150 &&
+             data.content is string && data.content.size() >= 1 && data.content.size() <= 15000 &&
+             data.authorName is string && data.authorName.size() >= 1 && data.authorName.size() <= 80 &&
+             data.category is string && data.category.size() <= 32 && isValidCategory(data.category) &&
+             data.backgroundTheme is string && data.backgroundTheme.size() <= 32 && isValidBackground(data.backgroundTheme) &&
+             data.favorite is bool &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    match /users/{userId}/poems/{poemId} {
+      allow get: if isOwner(userId) && isValidId(poemId);
+      allow list: if isOwner(userId);
+
+      allow create: if isOwner(userId) &&
+                       isValidId(poemId) &&
+                       incoming().keys().hasAll([
+                         'userId', 'title', 'content', 'authorName',
+                         'category', 'backgroundTheme', 'favorite',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'title', 'content', 'authorName',
+                         'category', 'backgroundTheme', 'favorite',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidPoem(incoming());
+
+      allow update: if isOwner(userId) &&
+                       isValidId(poemId) &&
+                       isValidPoem(incoming()) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       (
+                         // Action 1: Edit poem content/metadata in Rachnakar studio
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'title', 'content', 'authorName', 'category', 'backgroundTheme', 'updatedAt'
+                         ]) ||
+                         // Action 2: Toggle favorite status from Kavita or Reader
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'favorite', 'updatedAt'
+                         ])
+                       );
+
+      allow delete: if isOwner(userId) && isValidId(poemId);
+    }
+  }
+}

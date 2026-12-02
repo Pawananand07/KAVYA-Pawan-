@@ -1,0 +1,6 @@
+{
+  "name": "Kavya Pawan",
+  "description": "A Hindi poetry app for reading, searching, and saving original Hindi poems with artistic backgrounds and a password-protected Rachnakar admin studio.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

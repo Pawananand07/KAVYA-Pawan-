@@ -1,0 +1,98 @@
+<resources>
+    <string name="app_name">Kavya Pawan</string>
+    <string name="brand_hindi">काव्य पवन</string>
+    <string name="brand_tagline">शब्दों की सौंधी सुगंध, आपकी कविताओं का संसार</string>
+
+    <!-- Navigation -->
+    <string name="nav_kavita">कविता</string>
+    <string name="nav_search">खोज</string>
+    <string name="nav_rachnakar">रचनाकार</string>
+
+    <!-- Auth -->
+    <string name="auth_welcome_title">काव्य पवन में आपका स्वागत है</string>
+    <string name="auth_welcome_subtitle">अपनी हिंदी कविताएँ सुरक्षित सहेजें, सुंदर पृष्ठभूमि में पढ़ें और कभी भी खोजें।</string>
+    <string name="auth_sign_in_google">Google से साइन इन करें</string>
+    <string name="auth_signing_in">साइन इन हो रहा है…</string>
+    <string name="auth_sign_out">साइन आउट</string>
+    <string name="auth_sign_out_confirm_title">साइन आउट करें?</string>
+    <string name="auth_sign_out_confirm_msg">क्या आप अपने खाते से साइन आउट करना चाहते हैं? आपकी सभी कविताएँ सुरक्षित रहेंगी।</string>
+    <string name="auth_error_missing_client_id">Google Sign-In कॉन्फ़िगरेशन उपलब्ध नहीं है।</string>
+
+    <!-- Kavita Home -->
+    <string name="kavita_subtitle">आपका काव्य संग्रह</string>
+    <string name="kavita_featured_label">विशेष रचना</string>
+    <string name="kavita_all_poems">सभी कविताएँ</string>
+    <string name="kavita_favorites_filter">पसंदीदा</string>
+    <string name="kavita_empty_title">अभी कोई कविता सहेजी नहीं गई है</string>
+    <string name="kavita_empty_subtitle">रचनाकार अनुभाग में पासवर्ड डालकर अपनी पहली हिंदी कविता लिखें और सुंदर पृष्ठभूमि के साथ सहेजें।</string>
+    <string name="kavita_go_to_rachnakar">रचनाकार खोलें</string>
+    <string name="kavita_no_filter_match">इस श्रेणी में अभी कोई कविता नहीं है</string>
+    <string name="kavita_count_format">%1$d कविताएँ</string>
+    <string name="kavita_read_now">पढ़ें</string>
+
+    <!-- Search -->
+    <string name="search_title">कविता खोजें</string>
+    <string name="search_placeholder">शीर्षक, पंक्तियाँ या कवि का नाम लिखें…</string>
+    <string name="search_clear">खोज साफ़ करें</string>
+    <string name="search_browse_moods">भाव के अनुसार खोजें</string>
+    <string name="search_results_count">%1$d परिणाम मिले</string>
+    <string name="search_empty_title">कोई मिलती-जुलती कविता नहीं मिली</string>
+    <string name="search_empty_subtitle">कृपया कोई अन्य शब्द, शीर्षक या भाव आज़माएँ।</string>
+    <string name="search_hint_empty_library">पहले रचनाकार अनुभाग में कविताएँ जोड़ें, फिर यहाँ से तुरंत खोजें।</string>
+
+    <!-- Reader -->
+    <string name="reader_back">वापस जाएँ</string>
+    <string name="reader_favorite_add">पसंदीदा में जोड़ें</string>
+    <string name="reader_favorite_remove">पसंदीदा से हटाएँ</string>
+    <string name="reader_share">कविता साझा करें</string>
+    <string name="reader_copy">कविता कॉपी करें</string>
+    <string name="reader_copied_msg">कविता क्लिपबोर्ड पर कॉपी हो गई</string>
+    <string name="reader_font_smaller">अक्षर छोटे करें</string>
+    <string name="reader_font_larger">अक्षर बड़े करें</string>
+    <string name="reader_theme_switch">पृष्ठभूमि बदलें</string>
+    <string name="reader_align_toggle">संरेखण बदलें</string>
+    <string name="reader_share_chooser">कविता साझा करें</string>
+
+    <!-- Rachnakar Admin -->
+    <string name="rachnakar_title">रचनाकार</string>
+    <string name="rachnakar_locked_title">रचनाकार प्रवेश द्वार</string>
+    <string name="rachnakar_locked_subtitle">नई कविता जोड़ने या संपादित करने के लिए 6 अंकों का रचनाकार पासवर्ड दर्ज करें।</string>
+    <string name="rachnakar_enter_pin">पासवर्ड दर्ज करें</string>
+    <string name="rachnakar_unlock_btn">रचनाकार खोलें</string>
+    <string name="rachnakar_wrong_pin">गलत पासवर्ड! कृपया सही 6 अंकों का पासवर्ड डालें।</string>
+    <string name="rachnakar_lock_btn">लॉक करें</string>
+    <string name="rachnakar_unlocked_badge">रचनाकार सक्रिय</string>
+    <string name="rachnakar_tab_write">नई कविता</string>
+    <string name="rachnakar_tab_edit_mode">कविता संपादन</string>
+    <string name="rachnakar_tab_manage">प्रबंधन (%1$d)</string>
+    <string name="rachnakar_field_title">कविता का शीर्षक</string>
+    <string name="rachnakar_field_title_hint">जैसे: चाँदनी और पवन</string>
+    <string name="rachnakar_field_author">रचनाकार का नाम</string>
+    <string name="rachnakar_field_author_hint">अपना नाम या उपनाम लिखें</string>
+    <string name="rachnakar_field_category">कविता की श्रेणी / भाव</string>
+    <string name="rachnakar_field_background">सुंदर पृष्ठभूमि चुनें</string>
+    <string name="rachnakar_field_content">अपनी हिंदी कविता लिखें</string>
+    <string name="rachnakar_field_content_hint">यहाँ अपनी कविता की पंक्तियाँ टाइप करें…</string>
+    <string name="rachnakar_save_btn">कविता सहेजें</string>
+    <string name="rachnakar_update_btn">परिवर्तन सहेजें</string>
+    <string name="rachnakar_cancel_edit">संपादन रद्द करें</string>
+    <string name="rachnakar_saved_msg">कविता सफलतापूर्वक सहेजी गई!</string>
+    <string name="rachnakar_updated_msg">कविता सफलतापूर्वक अपडेट की गई!</string>
+    <string name="rachnakar_deleted_msg">कविता हटा दी गई।</string>
+    <string name="rachnakar_delete_title">कविता हटाएँ?</string>
+    <string name="rachnakar_delete_msg">क्या आप वाकई \"%1$s\" को स्थायी रूप से हटाना चाहते हैं?</string>
+    <string name="rachnakar_edit_action">संपादित करें</string>
+    <string name="rachnakar_delete_action">हटाएँ</string>
+    <string name="rachnakar_validation_empty_title">कृपया कविता का शीर्षक लिखें।</string>
+    <string name="rachnakar_validation_empty_content">कृपया कविता की पंक्तियाँ लिखें।</string>
+    <string name="rachnakar_validation_empty_author">कृपया रचनाकार का नाम लिखें।</string>
+
+    <!-- Common -->
+    <string name="action_cancel">रद्द करें</string>
+    <string name="action_confirm">पुष्टि करें</string>
+    <string name="action_retry">पुनः प्रयास करें</string>
+    <string name="cd_app_emblem">काव्य पवन प्रतीक</string>
+    <string name="cd_poem_background">कविता की सजावटी पृष्ठभूमि</string>
+    <string name="cd_backspace">अंक मिटाएँ</string>
+    <string name="cd_clear_pin">पासवर्ड साफ़ करें</string>
+</resources>
